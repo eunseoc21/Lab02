@@ -48,7 +48,7 @@ app.secret_key = _load_key()
 
 @app.before_request
 def guard():
-    if request.endpoint in ("login", "mfa", "static", "healthz"):
+    if request.endpoint in (None, "login", "mfa", "static", "healthz"):
         return
     try:                                           # EVERY request must carry a valid, unexpired admin JWT
         session["user"] = cognito_auth.verify_jwt(session.get("jwt", ""))["username"]
